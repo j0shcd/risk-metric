@@ -80,4 +80,33 @@ class EnsembleTests(unittest.TestCase):
         s=pd.Series(np.arange(500),index=pd.date_range('2010-01-01',periods=500))
         self.assertEqual(p.coordinate(s,pd.Timestamp('2014-01-01'),'real_yield')['reason'],'stale')
 
+    def test_cli_parses_the_hashed_owned_bytes(self):
+        import contextlib
+        import io
+        import json
+        import sys
+        import tempfile
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp);bundle=root/'bundle';bundle.mkdir();output=root/'result'
+            source=inputs();hashes={}
+            for name,(filename,column) in p.SOURCES.items():
+                raw=source[name].to_csv(index=False).encode();(bundle/filename).write_bytes(raw)
+                hashes[filename]=p.sha(raw)
+            (bundle/'manifest.json').write_text(json.dumps({'cutoff':'2022-12-31','sources':{name:{'development_sha256':h} for name,h in hashes.items()}}))
+            expected,_=p.generate(source,pd.date_range('2014-12-31','2022-12-31',freq='ME'))
+            original_read=Path.read_bytes;changed=[]
+            def capture_then_replace(path):
+                raw=original_read(path)
+                if path==bundle/'btc_daily.csv':
+                    poisoned=source['valuation'].copy();poisoned['Price']=100.
+                    path.write_bytes(poisoned.to_csv(index=False).encode());changed.append(True)
+                return raw
+            with patch.dict(p.CONFIG,{'input_sha256':hashes}),patch.object(Path,'read_bytes',capture_then_replace),patch.object(sys,'argv',['producer','--bundle',str(bundle),'--output-dir',str(output)]),contextlib.redirect_stdout(io.StringIO()):
+                p.main()
+            self.assertEqual(changed,[True])
+            actual=pd.read_csv(output/'candidate.csv')
+            np.testing.assert_allclose(actual.ensemble_risk,expected.ensemble_risk,rtol=0,atol=1e-12)
+            receipt=json.loads((output/'receipt.json').read_bytes())
+            self.assertEqual(receipt['input_sha256'],hashes)
+
 if __name__=='__main__':unittest.main()

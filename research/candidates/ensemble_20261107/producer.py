@@ -6,6 +6,7 @@ Dollar source is FRED DTWEXBGS (broad trade-weighted dollar), not ICE DXY.
 from __future__ import annotations
 import argparse
 import hashlib
+import io
 import json
 from pathlib import Path
 import platform
@@ -112,7 +113,7 @@ def main():
         raw = (args.bundle/filename).read_bytes(); hashes[filename] = sha(raw)
         if hashes[filename] != CONFIG['input_sha256'][filename] or hashes[filename] != manifest['sources'][filename]['development_sha256']:
             raise ValueError('registered input identity changed')
-        inputs[name] = pd.read_csv(args.bundle/filename, usecols=['Date', column])
+        inputs[name] = pd.read_csv(io.BytesIO(raw), usecols=['Date', column])
         if pd.to_datetime(inputs[name]['Date']).max() > pd.Timestamp(CONFIG['development_cutoff']):
             raise ValueError('post-development row forbidden')
     dates = pd.date_range(CONFIG['first_query'], CONFIG['development_cutoff'], freq='ME')
