@@ -1,0 +1,32 @@
+{
+  "candidate": "cross_scale_pca_incoherence",
+  "direction": "undirected",
+  "source_freeze_commit": "8bb78c61645032dffaa67d8ee0b74466238b5233",
+  "inputs": {
+    "btc_daily.csv": "d6e0e23e4d84e32690cea42cc0bf69f44ddfe9d954939b54ba499635431ed04c",
+    "bundle_manifest": "f46f8af3b7070da5943e618d34b295437972ff86f1d522f52cadbe14a88917b8"
+  },
+  "generator_sha256": "7ca99b7df01e2398e6c0048cb8f10c36956c85d1b58bc67079dcc570a2578679",
+  "config_sha256": "7eddcad54eea4dfde4654afe9d0642b41ffb44cf8173fe5dcd4c7fd6c4906f77",
+  "test_sha256": "14bd8e75558792ee8277da1f332985214f6e32dadfb5684a941a2db3e995698a",
+  "output_path": "output/anomaly_20261107/candidate.csv",
+  "output_sha256": "4ac8ec016d195585bf036bb671ee15779022b2d0132e754cfcf0198ece0c57ba",
+  "rows": 97,
+  "status_counts": {
+    "available": 96,
+    "insufficient_or_invalid_history": 1
+  },
+  "first_available": "2015-01-31",
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.4.6",
+    "pandas": "2.3.3"
+  },
+  "verification": {
+    "tests": 4,
+    "query_self_fit_mutation": "fails",
+    "future_fit_mutation": "fails",
+    "benchmark_fitness": "not performed"
+  },
+  "command": "python -m research.candidates.anomaly_20261107.generator --bundle /private/tmp/risk-hillclimb-inputs-gj866s2j --output output/anomaly_20261107/candidate.csv"
+}
