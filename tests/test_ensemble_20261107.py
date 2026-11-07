@@ -47,8 +47,8 @@ class EnsembleTests(unittest.TestCase):
         s=pd.Series(values,index=dates);r=p.coordinate(s,day,'real_yield')
         h=values[:-1];expected=100*((h<values[-1]).sum()+.5*(h==values[-1]).sum())/len(h)
         self.assertEqual(r['score'],expected)
-        with patch.object(p,'coordinate',side_effect=[{'score':100.,'available':True},{'score':50.,'available':False},{'score':0.,'available':True}]):
-            scores,_=p.generate(inputs(),[day]);self.assertAlmostEqual(scores.ensemble_risk.iloc[0],50.)
+        with patch.object(p,'coordinate',side_effect=[{'score':100.,'available':True},{'score':50.,'available':False},{'score':50.,'available':False}]):
+            scores,_=p.generate(inputs(),[day]);self.assertAlmostEqual(scores.ensemble_risk.iloc[0],200./3)
         tied=p.coordinate(pd.Series(1.,index=dates),day,'real_yield');self.assertEqual(tied['score'],50.)
 
     def test_missing_domain_and_no_silent_date_exclusion(self):
