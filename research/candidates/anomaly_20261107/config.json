@@ -1,0 +1,19 @@
+{
+  "name": "cross_scale_pca_incoherence",
+  "direction": "undirected",
+  "return_days": [30, 90, 365],
+  "volatility_days": 90,
+  "volatility_floor": 0.000001,
+  "training_days": 730,
+  "principal_components": 2,
+  "scale_floor": 0.000001,
+  "minimum_relative_eigengap": 0.0000000001,
+  "observation_lag_days": 2,
+  "neutral": 0.5,
+  "first_query": "2014-12-31",
+  "last_query": "2022-12-31",
+  "hypothesis": "Unusual coupling of short/long price trends and realized volatility may condition return distributions beyond existing references; reconstruction error is not a directional risk recommendation.",
+  "falsifier": "The fixed representation plus locked decoder fails the primary 24-month terminal-return comparison against the frozen frontier. No sign, component-count, lag or window tuning follows this slot.",
+  "provenance": "Owned frozen btc_daily.csv Date/Price only; reconstructed source vintages and publication times unverified. Two-day lag is an assumption, not historical publication proof. Daily overlapping fit rows are not independent cycles.",
+  "selection": "One unsupervised specification fixed in 2026 before benchmark fitness; not a historically deployed model. No outcome labels used."
+}
