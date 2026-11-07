@@ -1,0 +1,28 @@
+{
+  "candidate_id": "recovery_20261107",
+  "column": "excursion_recovery_risk",
+  "direction": "higher risk predicts lower opportunity; unvalidated hypothesis",
+  "falsifier": "No favorable 24-month return ordering or no improvement over strong fixed references; all other horizon/target regressions remain visible, no scalar average",
+  "formula": "100*(1-d/max(log(2),m)); d=log(running peak)-log(current close); m=worst d since current unrecovered peak; reset m=0 upon recovery/new high",
+  "initialization": "first owned price; full causal history, no rolling-window expiration",
+  "input_sha256": "d6e0e23e4d84e32690cea42cc0bf69f44ddfe9d954939b54ba499635431ed04c",
+  "limitations": [
+    "Current-vintage price source; historical availability not certified",
+    "Prior outer history exposed at programme level; not fresh holdout",
+    "Recovery need not imply overvaluation; persistent trends may break risk ordering",
+    "Deep trough state persists until full peak recovery",
+    "FRED and all macro sources excluded; no network or outcome inputs"
+  ],
+  "missing": "neutral and explicit flag; all preceding calendar days must exist",
+  "parameters": {
+    "loss_scale": "log(2)",
+    "minimum_closes": 731,
+    "neutral": 50,
+    "price_lag_calendar_days": 1
+  },
+  "primary_target": "24-month terminal log return",
+  "producer_sha256": "873bb5bf50bb6312a6f618c91ae39d38427da3d77e659601e39f0a83fc33f08c",
+  "status": "frozen before any benchmark fitness; root centrally owns one slot",
+  "support": "97 monthends 2014-12-31 through 2022-12-31",
+  "training": "none; no labels or learned parameters"
+}
