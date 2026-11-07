@@ -1,0 +1,14 @@
+{
+  "name": "daily_sign_persistence_365",
+  "column": "sign_persistence",
+  "direction": "undirected",
+  "window_returns": 365,
+  "minimum_valid_adjacent_pairs": 300,
+  "close_lag_calendar_days": 2,
+  "neutral": 0.5,
+  "zero_return_sign": 0,
+  "mapping": "(lag_one_pearson_correlation_of_signs + 1) / 2",
+  "input_sha256": "d6e0e23e4d84e32690cea42cc0bf69f44ddfe9d954939b54ba499635431ed04c",
+  "query_start": "2014-12-31",
+  "query_end": "2022-12-31"
+}
