@@ -1,0 +1,29 @@
+{
+  "id": "fixed-valuation-monetary-ensemble-20261107",
+  "first_query": "2014-12-31",
+  "development_cutoff": "2022-12-31",
+  "primary_target": "24-month terminal log return",
+  "direction": "higher score means higher risk/lower opportunity",
+  "price_anchor_days": 730,
+  "price_lag_days": 1,
+  "price_max_age_days": 3,
+  "macro_lag_days": 45,
+  "macro_max_age_days": 7,
+  "dollar_change_days": 182,
+  "rank_history_days": 1826,
+  "rank_min_observations": 252,
+  "weights": {"valuation": 0.3333333333333333, "real_yield": 0.3333333333333333, "dollar": 0.3333333333333333},
+  "missing": "neutral50 per unavailable coordinate; fixed weights, no renormalization",
+  "rank": "past-only midrank within trailing calendar window, current observation excluded",
+  "fit": "none: fixed economic directions, transforms and weights; no outcome labels",
+  "hypothesis": "Equal pooling of valuation stretch, discount-rate level and currency tightening may reduce single-signal noise for multi-year entry opportunity.",
+  "falsifier": "Failure against the full frozen frontier on matched primary24m terminal-return proper scores; secondary diagnostics do not rescue primary failure.",
+  "availability": "Reconstructed current-vintage sources; observation/release/timezone conventions unverified.45-day macro lag is conservative convention, not historical vintage recovery. Price1-day lag treats Date as close date without proving timestamp provenance.",
+  "source_semantics": "Price is btc_daily.Price; real_yield_10y is FRED DFII10; dxy file actually FRED DTWEXBGS broad trade-weighted dollar, not ICE DXY.",
+  "programme_exposure": "Earlier outer history exposed at programme level; no fresh holdout claim. One specification, frozen before any fitness.",
+  "input_sha256": {
+    "btc_daily.csv": "d6e0e23e4d84e32690cea42cc0bf69f44ddfe9d954939b54ba499635431ed04c",
+    "fred_real_yield_10y.csv": "90e7364fa75800f476c7e0d681330be4d6b851353df9621641e46411e35a5079",
+    "fred_dxy.csv": "be47befddb85d9e4068c7d81946efcb63a003bf910e7ca0757380822c02a17cb"
+  }
+}
