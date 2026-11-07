@@ -14,7 +14,7 @@
     "query_end": "2022-12-31"
   },
   "input_sha256": "d6e0e23e4d84e32690cea42cc0bf69f44ddfe9d954939b54ba499635431ed04c",
-  "generator_sha256": "6db263ecf9a4eda049d9954e50c3c2b779920a0c303cec3ddb19be0ab5076627",
+  "generator_sha256": "486ca5a9b6a7da1201406f49c422b54ccc1751793734255b6b4ca4ad82a2b89c",
   "config_sha256": "e3f36b8eaac4656ce63fd84f4ded8055a0cccc01d7ff90691502d41f8d9a8880",
   "csv_sha256": "d3d530a148429c9a8716b9f33c1f23e60d2a6b8642d6e29f9442c7f139f20c3a",
   "availability_counts": {
@@ -25,14 +25,14 @@
   "falsifier": "Failure to improve the registered primary24month terminalreturn forecast loss against the full fixed17-reference frontier rejects this scalar/readout combination; secondary outcomes cannot rescue it.",
   "parameters_reason": "One calendar-year window spans many daily transitions;300 valid pairs requires substantial observed coverage. Lag2days inherits the conservative daily-date convention. Neither choices nor normalization were selected from labels or benchmark feedback.",
   "checks": {
-    "focused_tests": "4 passed in0.058s",
+    "focused_tests": "5passed0.115s",
     "independent_oracle": "3x3sign-transition contingency moments match centered Pearson calculation",
     "mutations": {
       "whole_history_cutoff": "1assertionfailure,0errors",
       "discard_temporal_order": "1assertionfailure,0errors"
     }
   },
-  "command": "/private/tmp/risk-pr-review-wcp0ax41/python/bin/python -m research.candidates.persistence_20261107.generator --input /private/tmp/research-round2-admitted-inputs-20261107/btc_daily.csv --output-dir output/round2-persistence-frozen",
+  "command": "/private/tmp/risk-pr-review-wcp0ax41/python/bin/python -m research.candidates.persistence_20261107.generator --input /private/tmp/research-round2-admitted-inputs-20261107/btc_daily.csv --output-dir output/round2-persistence-owned-bytes",
   "limitations": [
     "Daily close timing and historical price revisions remain inherited and unverified.",
     "Neutral values retained for insufficientpairs or constant-signmarginals; availability is explicit.",
@@ -40,5 +40,6 @@
     "BTC history already exposed and outcomes overlap; no pristineholdout.",
     "NoFRED/macros/newnetworkdata; nooutcomes/fitnessused."
   ],
-  "next_step": "Independent source review, then root may spend exactlyone registered central slot; no worker scoring or postfeedback adaptation."
+  "next_step": "Independent source review, then root may spend exactlyone registered central slot; no worker scoring or postfeedback adaptation.",
+  "provenance_correction": "Parse only hashed ownedbytes; regression replaces sourcepath beforeparse; oldreread yields1assertionfailure0errors. Formula/config unchanged,97CSVbytesidentical."
 }

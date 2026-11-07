@@ -13,6 +13,7 @@ no interpolation, return across gaps, zero imputation, global scaling or tuning.
 """
 import argparse
 import hashlib
+import io
 import json
 from pathlib import Path
 
@@ -69,7 +70,7 @@ def main():
     if hashlib.sha256(raw).hexdigest() != CONFIG['input_sha256']:
         raise ValueError('unregistered input bytes')
     queries = pd.date_range(CONFIG['query_start'], CONFIG['query_end'], freq='ME')
-    result = generate(pd.read_csv(args.input), queries)
+    result = generate(pd.read_csv(io.BytesIO(raw)), queries)
     assert len(result) == 97 and np.isfinite(result.sign_persistence).all()
     args.output_dir.mkdir(parents=True, exist_ok=False)
     result.to_csv(args.output_dir / 'candidate.csv', index=False, float_format='%.17g')

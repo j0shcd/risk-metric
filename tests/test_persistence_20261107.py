@@ -1,4 +1,9 @@
 import unittest
+import hashlib
+import json
+import tempfile
+from pathlib import Path
+from unittest.mock import patch
 import numpy as np
 import pandas as pd
 from research.candidates.persistence_20261107 import generator as g
@@ -53,6 +58,23 @@ class PersistenceTests(unittest.TestCase):
         self.assertFalse(g.generate(bad,[q]).iloc[0].available)
         self.assertFalse(g.generate(data.iloc[:200],[q]).iloc[0].available)
         with self.assertRaises(ValueError):g.generate(pd.concat([data,data.iloc[-1:]]),[q])
+
+    def test_cli_uses_only_hashed_owned_bytes(self):
+        data=frame(np.tile([1,-1],1500))
+        raw=data.to_csv(index=False).encode()
+        digest=hashlib.sha256(raw).hexdigest()
+        with tempfile.TemporaryDirectory() as temp:
+            source=Path(temp)/'prices.csv';source.write_bytes(raw)
+            output=Path(temp)/'output'
+            original_read=pd.read_csv
+            def replaced_path_read(arg,*args,**kwargs):
+                source.write_text('Date,Price\n2019-01-01,1\n')
+                return original_read(arg,*args,**kwargs)
+            with patch.dict(g.CONFIG,{'input_sha256':digest}), patch('sys.argv',['generator','--input',str(source),'--output-dir',str(output)]), patch.object(g.pd,'read_csv',side_effect=replaced_path_read):
+                g.main()
+            expected=g.generate(data,pd.date_range('2014-12-31','2022-12-31',freq='ME')).to_csv(index=False,float_format='%.17g').encode()
+            self.assertEqual((output/'candidate.csv').read_bytes(),expected)
+            self.assertEqual(json.loads((output/'diagnostics.json').read_text())['input_sha256'],digest)
 
     def test_declared_monthly_support(self):
         data=frame(np.tile([1,-1],1500));qs=pd.date_range('2014-12-31','2022-12-31',freq='ME')
