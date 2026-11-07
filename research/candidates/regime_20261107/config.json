@@ -1,0 +1,21 @@
+{
+  "id": "relative-volatility-markov-state-20261107",
+  "input": "owned BTC daily Price only; no external macro, labels, or incumbent scores",
+  "input_sha256": "d6e0e23e4d84e32690cea42cc0bf69f44ddfe9d954939b54ba499635431ed04c",
+  "first_query": "2014-12-31",
+  "cutoff": "2022-12-31",
+  "reference_days": 365,
+  "relative_scales": [0.5, 2.0],
+  "stay_probability": 0.99,
+  "initial_high_probability": 0.5,
+  "minimum_reference_variance": 1e-12,
+  "price_lag_days": 1,
+  "update": "Prior p=.99*p+.01*(1-p), Gaussian zero-mean likelihoods with standard deviations .5 and2 times RMS of365 strictly prior daily log returns, then Bayes update. No smoothing/backward pass or parameter learning.",
+  "missing": "Full consecutive365 prior returns required; missing current return, incomplete history or reference variance<=1e-12 resets probability to .5. No interpolation or selective query exclusion.",
+  "semantics": "100 times probability of persistent relative high-volatility state under a fixed two-state model. Undirected forecast information only; not a calibrated probability of market loss and not a buy/sell ordering claim.",
+  "hypothesis": "Persistence can distinguish a sustained variance transition from isolated return shocks; this may add long-horizon distribution information beyond instantaneous volatility without a price anchor or calendar phase.",
+  "primary": "Unchanged fixed24month terminal-return readout against17-family frontier on identical support. All other metrics separate; no aggregate winner or secondary rescue.",
+  "falsifier": "No primary matched-support proper-score improvement against strong frontier, or gains smaller than comparator Monte Carlo instability. No parameter retries after feedback.",
+  "availability": "Date is treated as daily close with one full calendar-day lag; original timestamp/source vintages remain unverified. This is past-data reconstruction, not prospective validation.",
+  "limitations": "Relative states adapt to changing baseline variance and are not absolute volatility regimes. Fixed Gaussian emissions can overreact to heavy tails; no calibration claim. Programme-level outer history was previously exposed; no fresh holdout claim. No supervised labels, training cutoff or matured-label updater exists."
+}
