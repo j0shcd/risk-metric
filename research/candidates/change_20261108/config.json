@@ -1,0 +1,19 @@
+{
+  "id": "balance-growth-acceleration-20261108",
+  "campaign_id": "34b036a70b46a11326879f94e13199811cc90c8ea098b6ccde16b97d499d16b4",
+  "column": "balance_growth_acceleration",
+  "direction": "undirected",
+  "mechanism": "Contrast latest six monthly log changes with previous six, divided by total absolute twelve-month log change; map [-1,1] to [0,100]. This measures acceleration, not balance-sheet size or a directional risk claim.",
+  "formula": "50+50*(sum(g[6:12])-sum(g[0:6]))/sum(abs(g)); g=diff(log(13 consecutive monthly asset levels)); flat window=50",
+  "parameters": {"monthly_levels": 13, "half_window_changes": 6, "neutral": 50, "release_lag_calendar_days": 2},
+  "missing": "Current unavailable or any missing historical month in the13-level window yields neutral50 and explicit coverage; never forward-fill or substitute an older current release.",
+  "clock": "Each available source row must have indexed=printed release date<=its own monthly Date−2days; observation Wednesday0..7days before printed release. Future rows excluded before value and metadata validation.",
+  "input_sha256": {"btc_daily.csv": "d6e0e23e4d84e32690cea42cc0bf69f44ddfe9d954939b54ba499635431ed04c", "fed_published_monthly.csv": "0a34cb9981964f78f250bc278e6fba64a677d5828c4816a9cec930ac49aa2119"},
+  "prices": "Admitted bytes validated, but unused by mechanism to isolate monetary dynamics.",
+  "training": "None. Fixed formula selected before any benchmark fitness; no labels, fitted scaling, learned thresholds or parameter search.",
+  "support": "All97 monthends2014Dec..2022Dec; all targets/horizons remain visible, no averaging.",
+  "primary": "24-month terminal-return CRPS against unchanged17-reference frontier on common support.",
+  "falsifier": "Failure to improve the primary fixed frontier rejects this formula/readout combination; secondary results do not rescue it.",
+  "limitations": ["ReconstructedTierB/C releases only; zero verified original vintages and no PIT claim.", "Monthly available release selection is not a full vintage-history panel.", "Near-flat windows may amplify tiny changes; no significance or calibrated-regime claim.", "Missing November2019 deliberately propagates through every13-level window containing it.", "16 prior variants and programme outer history exposed; not fresh holdout.", "No FRED, other inputs, outcomes, benchmark imports, network or production changes."],
+  "next_step": "Independent source review, then root may use exactlyone central registered score slot. No worker scoring or feedback tuning."
+}
