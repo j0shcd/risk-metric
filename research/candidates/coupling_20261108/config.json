@@ -1,0 +1,11 @@
+{
+  "mechanism": "Trailing Pearson correlation of monthly BTC logreturns and published Fed asset logchanges; positive means co-movement, negative divergence, not favorable risk ordering",
+  "window_months": 12,
+  "minimum_pairs": 9,
+  "price_lag_days": 1,
+  "neutral": 50.0,
+  "variance_floor": 1e-20,
+  "missing_rule": "Current macro missing is neutral; historical pair requires both adjacent calendar endpoints; never forward fill",
+  "availability": "Macro release dates must agree and be at most query minus two calendar days, at most14days old; observation Wednesday within7days before release",
+  "limitations": "Current-vintage BTC and reconstructed TierB/C published asset levels, zero authenticated originals; lag does not repair revisions. Unsupervised undirected hypothesis; no outcome training or fitness selection. Prior programme outer history exposed."
+}
