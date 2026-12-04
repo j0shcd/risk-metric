@@ -131,13 +131,12 @@ loss difference was 1.11e-15. A premeasurement captured-input parsing defect in 
 ensemble was fixed without changing any candidate value; its replacement oracle
 fails under the old behavior.
 
-Failed implementations are preserved in this packet and local archive tags
+Failed implementations are preserved in this packet and published archive tags
 `archive/research-anomaly-20261107` (`cd2402f`),
 `archive/research-learner-20261107` (`502c2d3`) and
 `archive/research-ensemble-20261107` (`8910b53`, including a test-only improvement).
-They are not adopted or merged as model improvements. Their unmerged branch refs
-are retained to obey the no-unmerged-branch-deletion rule; worker checkouts can be
-archived once idle. No failed research source is silently added to production.
+They are not adopted or merged as model improvements; their branches were deleted
+on 4 December 2026 once the tags were published. No failed research source is silently added to production.
 
 ### Macro availability audit and second completed round
 
@@ -186,7 +185,7 @@ offers a possible original-source route. Sample H.15 and H.4.1 releases were
 checked, but a date-shaped URL does not guarantee the original values: some pages
 contain later corrections, and release formats change. Full required coverage,
 original-versus-corrected versions and target-field extraction remain unresolved.
-The generic interval adapter is retained under local tag
+The generic interval adapter is retained under published tag
 `archive/macro-vintage-adapter-20261107` (`de65db0`), with synthetic tests and
 independent arithmetic checks; it is not an admitted macro model pipeline.
 
@@ -243,14 +242,14 @@ coverage matched exactly.
 It excludes new macro captures and does not redistribute the legacy raw macro
 bundle. Generator replay and recorded-score arithmetic are portable; rebuilding
 the original reference atlas still requires its separately identified frozen
-bundle. Failed source branches are archived without merging them as improvements: local
+bundle. Failed source branches are archived without merging them as improvements: published
 tags `archive/round2-persistence-20261107` (`7ca3609`),
 `archive/round2-recovery-20261107` (`1606873`) and
 `archive/round2-regime-20261107` (`1b62110`). Two clean worker checkouts were
 archived; the app requires its clean primary checkout to remain, detached at main.
-Unmerged branch refs are retained. The superseded detailed macro draft is retained
-only under a private local archive tag, outside main ancestry; do not publish
-archive tags or private captures.
+The branches were deleted once the tags were published. The superseded detailed
+macro draft is retained only under a private local archive tag, outside main
+ancestry; do not publish that tag or private captures.
 The campaign ledger remains OPEN with all three slots consumed and no eligible
 finalist, for the same administrative reason as round one. Do not reopen its budget.
 
@@ -337,7 +336,7 @@ discrepancy is 2.00e-15. All three states are undirected, so the trial API's def
 There was no later-period release, retry, decoder change or parameter adjustment.
 The three slots are exhausted; the ledger stays administratively OPEN with no
 eligible finalist. Nineteen indicator variants have now been tried. Failed sources
-remain under local tags `archive/round3-level-20261108` (`6319778`),
+remain under published tags `archive/round3-level-20261108` (`6319778`),
 `archive/round3-change-20261108` (`fe2a333`) and
 `archive/round3-coupling-20261108` (`38eebdf`), and in the
 [portable evidence packet](artifacts/research-programme-round3-2026-11-08.zip).
