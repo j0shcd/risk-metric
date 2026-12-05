@@ -78,4 +78,4 @@ mutation was rejected during implementation verification.
 
 `.npmrc` disables dependency install scripts. The explicit setup commands
 preserve cleanup and data sync even though npm also suppresses automatic
-`pre*` hooks under that setting. Use the version in `.node-version`.
+`pre*` hooks under that setting. Use the current patch release of the Node major in the root `.nvmrc`.
