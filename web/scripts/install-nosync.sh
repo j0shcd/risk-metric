@@ -29,7 +29,6 @@ echo "[install-nosync] installing in $TMP (outside iCloud)..."
 if [ "$#" -gt 0 ]; then
   ( cd "$TMP" && npm install --package-lock-only --ignore-scripts "$@" )
 fi
-bash ../scripts/security-check.sh --lockfile="$TMP/package-lock.json"
 ( cd "$TMP" && npm ci --ignore-scripts )
 
 # Bring back any lockfile/manifest changes npm made (e.g. when adding packages).

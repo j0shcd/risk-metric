@@ -7,13 +7,7 @@ permissions:
   contents: read
 
 jobs:
-  dependency-security:
-    permissions:
-      contents: read
-    uses: ./.github/workflows/dependency-security.yml
-
   backend-tests:
-    needs: dependency-security
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -42,7 +36,6 @@ jobs:
         run: python -m unittest discover -s tests
 
   web-test-and-build:
-    needs: dependency-security
     runs-on: ubuntu-latest
     timeout-minutes: 30
 

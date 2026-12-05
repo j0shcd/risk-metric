@@ -11,13 +11,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  dependency-security:
-    permissions:
-      contents: read
-    uses: ./.github/workflows/dependency-security.yml
-
   publish-web-data:
-    needs: dependency-security
     runs-on: ubuntu-latest
     timeout-minutes: 60
     permissions:

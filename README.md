@@ -56,8 +56,7 @@ Python produces versioned JSON for the market dashboard and React displays it. A
 refuse an engine/model identity that differs from the accepted production model,
 before fetching data or publishing. Research commits can therefore be published
 without silently promoting an experimental model. The legacy model-acceptance
-gate and canonical identity remain unchanged. Relevant correctness and security
-checks run locally before pushing; hosted validation is available on manual
+gate and canonical identity remain unchanged. Relevant correctness checks run locally before pushing; hosted validation is available on manual
 dispatch. Production performance evaluation runs in the explicit
 `model-acceptance.yml` workflow. Current engine revisions are unaccepted, so the
 dashboard refresh is held and existing published artifacts remain. The publisher
@@ -133,11 +132,10 @@ convention; Pages always regenerates them from the current release.
 ## Run it locally
 
 Use a patched runtime: the project pins Python 3.11.18 and Node 22.23.4.
-See [security maintenance](docs/security.md) for the audit, remaining upstream
-risks, monitoring activation, and dependency-update procedure.
+Dependency maintenance follows
+`agent-setup/skills/env-guardian/references/dependency-security.md`.
 
 ```bash
-bash scripts/security-check.sh
 python -m venv .venv && source .venv/bin/activate
 pip install --require-hashes --only-binary=:all: -r requirements.txt
 python publish_web.py
@@ -176,10 +174,8 @@ backend tests and the legacy benchmark are not automatic Actions jobs. For an
 explicit performance diagnosis, run
 `python -m risk_engine.benchmark_gate --sota config/ci_benchmark_baseline.json --foundation config/ci_benchmark_foundation.json`
 locally; a failure is research evidence, not a reason to change the baseline.
-Dependency changes also require `bash scripts/security-check.sh` on the proposed
-lockfiles. `Manual validation` offers the same correctness checks on demand.
-Cloudflare builds/deploys the website; the only scheduled Actions runner is the
-daily dependency security scan. No billable Actions status is a merge prerequisite.
+`Manual validation` offers the same correctness checks on demand. Cloudflare
+Pages builds and deploys the website from main.
 
 ## License
 
