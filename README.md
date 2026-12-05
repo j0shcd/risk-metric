@@ -133,7 +133,8 @@ convention; Pages always regenerates them from the current release.
 
 Use a patched runtime: the project pins Python 3.11.18 and Node 22.23.4.
 Dependency maintenance follows
-`agent-setup/skills/env-guardian/references/dependency-security.md`.
+`agent-setup/skills/env-guardian/references/dependency-security.md`. Dependabot PRs are reviewed and merged
+manually while hosted validation is dispatch-only.
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
