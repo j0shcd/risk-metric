@@ -15,7 +15,7 @@
     "prepare:web": "npm run clean:icloud && node scripts/sync-web-data.mjs && node scripts/build-public-api.mjs"
   },
   "dependencies": {
-    "chart.js": "^4.5.0",
+    "chart.js": "^4.6.2",
     "chartjs-plugin-zoom": "^2.2.0",
     "react": "^19.3.1",
     "react-chartjs-2": "^5.3.1",
@@ -26,8 +26,8 @@
     "@testing-library/react": "^16.3.3",
     "@vitejs/plugin-react": "^5.1.0",
     "jsdom": "^29.1.1",
-    "vite": "^8.3.8",
-    "vitest": "^5.0.5"
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
   },
   "engines": {
     "node": ">=22 <23"
