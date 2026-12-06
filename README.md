@@ -56,8 +56,7 @@ Python produces versioned JSON for the market dashboard and React displays it. A
 refuse an engine/model identity that differs from the accepted production model,
 before fetching data or publishing. Research commits can therefore be published
 without silently promoting an experimental model. The legacy model-acceptance
-gate and canonical identity remain unchanged. Relevant correctness and security
-checks run locally before pushing; hosted validation is available on manual
+gate and canonical identity remain unchanged. Relevant correctness checks run locally before pushing. Hosted validation is available on manual
 dispatch. Production performance evaluation runs in the explicit
 `model-acceptance.yml` workflow. Current engine revisions are unaccepted, so the
 dashboard refresh is held and existing published artifacts remain. The publisher
@@ -79,13 +78,6 @@ public APIs ──► risk_engine (Python) ──► data/web/v2/*.json ──�
 - `.github/workflows/daily-web-publish.yml` — the manual publisher, retaining the accepted-model guard.
 
 ## Release operations
-
-Optional hosted validation and publishing use a checksum-verified official Node 22.23.4 archive
-in an isolated runner directory. The shared local action checks its version
-and prepends its bin directory through `GITHUB_PATH`, preserving the configured
-Python interpreter. Publishing sets up Node before syncing or validating
-release artifacts. Shell regressions in `tests/test_workflow_node_setup.py`
-cover runtime shadowing, checksum failure, version mismatch and setup ordering.
 
 Each web publish has a `release_id`. Every JSON artifact carries that ID, and
 `manifest.json` records each artifact's SHA-256 digest and byte size. The manual
@@ -132,12 +124,12 @@ convention; Pages always regenerates them from the current release.
 
 ## Run it locally
 
-Use a patched runtime: the project pins Python 3.11.18 and Node 22.23.4.
-See [security maintenance](docs/security.md) for the audit, remaining upstream
-risks, monitoring activation, and dependency-update procedure.
+Use current patch releases of Python 3.11 (`.python-version`) and Node 22 (`.nvmrc`).
+Dependency maintenance follows
+`agent-setup/skills/env-guardian/references/dependency-security.md`.
+Dependabot PRs are reviewed and merged manually while hosted validation is dispatch-only.
 
 ```bash
-bash scripts/security-check.sh
 python -m venv .venv && source .venv/bin/activate
 pip install --require-hashes --only-binary=:all: -r requirements.txt
 python publish_web.py
@@ -176,10 +168,10 @@ backend tests and the legacy benchmark are not automatic Actions jobs. For an
 explicit performance diagnosis, run
 `python -m risk_engine.benchmark_gate --sota config/ci_benchmark_baseline.json --foundation config/ci_benchmark_foundation.json`
 locally; a failure is research evidence, not a reason to change the baseline.
-Dependency changes also require `bash scripts/security-check.sh` on the proposed
-lockfiles. `Manual validation` offers the same correctness checks on demand.
-Cloudflare builds/deploys the website; the only scheduled Actions runner is the
-daily dependency security scan. No billable Actions status is a merge prerequisite.
+`Manual validation` offers the same correctness checks on demand. Before the next
+hosted validation or publish, verify the GitHub Actions allowlist permits the
+pinned `actions/setup-node` used by both workflows. Cloudflare Pages builds and
+deploys the website from main and reads the Node major from `web/.node-version`.
 
 ## License
 

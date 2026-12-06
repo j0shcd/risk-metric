@@ -6,17 +6,14 @@ Josh's request: runner billing must not block ordinary work.
 
 ## Decision
 
-Research commits must pass relevant local security, backend tests and web checks. They need not
+Research commits must pass relevant local backend tests and web checks. They need not
 beat a legacy investment strategy to be published as experimental source code.
 The fixed information benchmark, reference atlas, attempts and negative evidence
 remain authoritative for research comparisons; this decision changes none of
 their scores, targets, data or rules. Automatic PR/main validation and its legacy
 performance diagnostic are removed. The optional hosted validation workflow is
-manual-only; Cloudflare retains its own build/deployment check. A daily dependency
-security scan remains automatic, with native Dependabot alerts/security PRs.
-Dependency changes require an exact-candidate local security scan even if Actions
-billing prevents the daily scan. No new hook, attestation or hosted merge gate is
-introduced. GitHub's existing empty required-check list is unchanged.
+manual-only; Cloudflare retains its own build/deployment check. Dependency maintenance follows
+`agent-setup/skills/env-guardian/references/dependency-security.md`.
 
 The former alternative was narrower automatic CI and fewer duplicate scans. It
 still depended on billable runners and duplicated local checks/Cloudflare builds,
@@ -37,9 +34,7 @@ names, never credentials. Optional social sources are aligned with the fixture's
 disabled setting. Existing unaccepted engine revisions therefore stop refresh;
 the previously published artifacts remain the dashboard's input. Its daily cron
 is removed while the model is unaccepted; publishing requires an explicit manual
-invocation. The inactive CI-dependent automatic security-patch merger and its
-dedicated tooling/tests are removed. Dependency updates are verified locally and
-merged explicitly; no protection is bypassed or loosened to replace it.
+invocation.
 
 ## Consequences
 

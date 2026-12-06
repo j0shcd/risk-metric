@@ -2,26 +2,31 @@ version: 2
 updates:
   - package-ecosystem: npm
     directory: /web
-    schedule:
-      interval: daily
-    cooldown:
-      default-days: 7
-    # Disable routine version PRs; security-update PRs stay enabled.
-    open-pull-requests-limit: 0
+    schedule: { interval: weekly, day: monday, time: "07:30", timezone: Europe/Zurich }
+    cooldown: { default-days: 7 }
+    open-pull-requests-limit: 5
+    groups:
+      security:
+        applies-to: security-updates
+        update-types: [patch, minor]
+      routine:
+        applies-to: version-updates
+        update-types: [patch, minor]
   - package-ecosystem: pip
     directory: /
-    schedule:
-      interval: daily
-    cooldown:
-      default-days: 7
-    allow:
-      - dependency-type: all
-    # Disable routine version PRs; security-update PRs stay enabled.
-    open-pull-requests-limit: 0
+    schedule: { interval: weekly, day: monday, time: "07:30", timezone: Europe/Zurich }
+    cooldown: { default-days: 7 }
+    open-pull-requests-limit: 5
+    groups:
+      security:
+        applies-to: security-updates
+        update-types: [patch, minor]
+      routine:
+        applies-to: version-updates
+        update-types: [patch, minor]
   - package-ecosystem: github-actions
     directory: /
-    schedule:
-      interval: weekly
-    cooldown:
-      default-days: 7
-    open-pull-requests-limit: 5
+    schedule: { interval: weekly, day: monday, time: "07:30", timezone: Europe/Zurich }
+    cooldown: { default-days: 7 }
+    groups:
+      actions: { patterns: ["*"] }

@@ -16,10 +16,8 @@ surfacing as `vite: command not found` or `ERR_MODULE_NOT_FOUND`).
 a temp dir outside iCloud, then moves the result into `node_modules.nosync`
 (the `.nosync` suffix is excluded from iCloud sync) and symlinks
 `node_modules` → `node_modules.nosync`.
-It scans the candidate lockfile for known vulnerabilities/malware before
-installing it with `npm ci --ignore-scripts`. Requested updates are first
-resolved as metadata only. The scanner uses curl and shasum; its default
-regression canary also needs Python 3.
+It installs with `npm ci --ignore-scripts`. Requested updates are first
+resolved as metadata only.
 
 ```sh
 npm run reinstall            # clean install from package-lock.json
@@ -80,6 +78,4 @@ mutation was rejected during implementation verification.
 
 `.npmrc` disables dependency install scripts. The explicit setup commands
 preserve cleanup and data sync even though npm also suppresses automatic
-`pre*` hooks under that setting. Use the version in `.node-version`; the
-full [security record](../docs/security.md) covers runtime floors, cloud
-monitoring and the remaining upstream GitHub Actions findings.
+`pre*` hooks under that setting. Use the current patch release of the Node major in the root `.nvmrc`.

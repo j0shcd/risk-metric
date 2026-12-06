@@ -12,17 +12,10 @@ def events(source):
 
 
 class WorkflowBudgetTests(unittest.TestCase):
-    def test_only_automatic_runner_is_the_daily_security_scan(self):
+    def test_product_workflows_are_manual(self):
         workflows = {p.name: p.read_text() for p in (ROOT/".github/workflows").glob("*.yml")}
-        self.assertEqual(set(workflows), {"ci-quality-and-benchmark.yml", "dependency-security.yml",
-                                         "daily-web-publish.yml", "model-acceptance.yml"})
-        for name, source in workflows.items():
-            expected = {"workflow_dispatch"}
-            if name == "dependency-security.yml":
-                expected |= {"schedule", "workflow_call"}
-                self.assertIn('cron: "17 5 * * *"', source)
-            self.assertEqual(events(source), expected, name)
-        self.assertTrue((ROOT/".github/dependabot.yml").exists())
+        for name in ("ci-quality-and-benchmark.yml", "daily-web-publish.yml", "model-acceptance.yml"):
+            self.assertEqual(events(workflows[name]), {"workflow_dispatch"}, name)
 
     def test_optional_validation_does_not_run_performance_experiments(self):
         source = (ROOT/".github/workflows/ci-quality-and-benchmark.yml").read_text()
